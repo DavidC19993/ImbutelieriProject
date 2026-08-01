@@ -1,0 +1,11 @@
+{
+  "validUser": {
+    "email": "CHANGE_ME@example.com",
+    "password": "CHANGE_ME"
+  },
+
+  "productData": {
+    "productName": "Borcan 106 ml Amfora",
+    "quantity": "2"
+  }
+}
