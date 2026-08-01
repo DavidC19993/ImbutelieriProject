@@ -1,0 +1,42 @@
+name: Custom Product pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      suiteName:
+        description: "Please specify suite: SmokeSuite, LoginSuite, ProductSuite, RegressionSuite"
+        required: true
+        type: choice
+        options:
+          - SMOKE
+          - REGRESSION
+          - LOGIN
+          - PRODUCT
+        default: SMOKE
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+            
+      # INSTALARE CHROME (CRITIC)
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Setup ChromeDriver
+        uses: nanasess/setup-chromedriver@v2
+
+      - name: Run automation tests
+        env:
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+        run: mvn clean install -Dgroups=${{github.event.inputs.suiteName}} -Dheadless=true
